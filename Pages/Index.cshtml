@@ -1,0 +1,217 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Game Challenge AI";
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <strong>Erro:</strong> @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="text-center">
+    <h1 class="display-4">🎮 Game Challenge AI</h1>
+    <p class="lead">Descreva sua situação atual no jogo e receba desafios personalizados!</p>
+    <p class="text-muted">Complete 5 desafios e ganhe seu certificado gamer personalizado.</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">📊 Seu Progresso: @Model.Progress.CompletedChallenges/5</h5>
+            </div>
+            <div class="card-body">
+                <div class="progress mb-3">
+                    <div class="progress-bar bg-success" role="progressbar" 
+                         style="width: @((Model.Progress.CompletedChallenges * 100) / 5)%">
+                        @Model.Progress.CompletedChallenges/5
+                    </div>
+                </div>
+                <div class="row text-center">
+                    <div class="col-4">
+                        <span class="badge bg-success">🟢 Fácil: @Model.Progress.EasyChallenges</span>
+                    </div>
+                    <div class="col-4">
+                        <span class="badge bg-warning">🟡 Médio: @Model.Progress.MediumChallenges</span>
+                    </div>
+                    <div class="col-4">
+                        <span class="badge bg-danger">🔴 Difícil: @Model.Progress.HardChallenges</span>
+                    </div>
+                </div>
+                @if (Model.Progress.IsComplete)
+                {
+                    <div class="alert alert-success mt-3 text-center">
+                        <h4>🏆 Parabéns!</h4>
+                        <p>Você completou todos os desafios e conquistou o título: <strong>@Model.Progress.GetTitle()</strong></p>
+                    </div>
+                }
+            </div>
+        </div>
+
+        @if (!Model.Progress.IsComplete)
+        {
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">🎯 Descreva sua Situação</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" asp-page-handler="">
+                        <div class="form-group mb-3">
+                            <label for="situation-input" class="form-label">
+                                Qual jogo você está jogando e qual sua situação atual?
+                            </label>
+                            <textarea asp-for="InputSituation" class="form-control" id="situation-input" 
+                                      rows="3" placeholder="Ex: Estou jogando Minecraft e já tenho uma casa básica..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-magic"></i> Gerar Desafios
+                        </button>
+                    </form>
+                </div>
+            </div>
+        }
+
+        @if (Model.CurrentChallenges != null)
+        {
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">🎲 Seus Desafios (@Model.CurrentChallenges.DetectedGame)</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-3">Escolha um desafio para completar:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="card border-success">
+                                <div class="card-header bg-success text-white text-center">
+                                    <h6 class="mb-0">🟢 Fácil</h6>
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-text">@Model.CurrentChallenges.EasyChallenge</p>
+                                    <form method="post" asp-page-handler="CompleteChallenge">
+                                        <input type="hidden" name="difficulty" value="easy" />
+                                        <input type="hidden" name="challenge" value="@Model.CurrentChallenges.EasyChallenge" />
+                                        <button type="submit" class="btn btn-success btn-sm w-100">
+                                            ✅ Completei!
+                                        </button>
+                                    </form>
+                                    <form method="post" asp-page-handler="MarkUseful" class="mt-2">
+                                        <input type="hidden" name="difficulty" value="easy" />
+                                        <input type="hidden" name="challenge" value="@Model.CurrentChallenges.EasyChallenge" />
+                                        <button type="submit" class="btn btn-outline-primary btn-sm w-100">
+                                            👍 Útil
+                                        </button>
+                                    </form>
+                                    <form method="post" asp-page-handler="MarkNotUseful" class="mt-2">
+                                        <input type="hidden" name="difficulty" value="easy" />
+                                        <input type="hidden" name="challenge" value="@Model.CurrentChallenges.EasyChallenge" />
+                                        <button type="submit" class="btn btn-outline-secondary btn-sm w-100">
+                                            👎 Não útil
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <div class="card border-warning">
+                                <div class="card-header bg-warning text-dark text-center">
+                                    <h6 class="mb-0">🟡 Médio</h6>
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-text">@Model.CurrentChallenges.MediumChallenge</p>
+                                    <form method="post" asp-page-handler="CompleteChallenge">
+                                        <input type="hidden" name="difficulty" value="medium" />
+                                        <input type="hidden" name="challenge" value="@Model.CurrentChallenges.MediumChallenge" />
+                                        <button type="submit" class="btn btn-warning btn-sm w-100">
+                                            ✅ Completei!
+                                        </button>
+                                    </form>
+                                    <form method="post" asp-page-handler="MarkUseful" class="mt-2">
+                                        <input type="hidden" name="difficulty" value="medium" />
+                                        <input type="hidden" name="challenge" value="@Model.CurrentChallenges.MediumChallenge" />
+                                        <button type="submit" class="btn btn-outline-primary btn-sm w-100">
+                                            👍 Útil
+                                        </button>
+                                    </form>
+                                    <form method="post" asp-page-handler="MarkNotUseful" class="mt-2">
+                                        <input type="hidden" name="difficulty" value="medium" />
+                                        <input type="hidden" name="challenge" value="@Model.CurrentChallenges.MediumChallenge" />
+                                        <button type="submit" class="btn btn-outline-secondary btn-sm w-100">
+                                            👎 Não útil
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <div class="card border-danger">
+                                <div class="card-header bg-danger text-white text-center">
+                                    <h6 class="mb-0">🔴 Difícil</h6>
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-text">@Model.CurrentChallenges.HardChallenge</p>
+                                    <form method="post" asp-page-handler="CompleteChallenge">
+                                        <input type="hidden" name="difficulty" value="hard" />
+                                        <input type="hidden" name="challenge" value="@Model.CurrentChallenges.HardChallenge" />
+                                        <button type="submit" class="btn btn-danger btn-sm w-100">
+                                            ✅ Completei!
+                                        </button>
+                                    </form>
+                                    <form method="post" asp-page-handler="MarkUseful" class="mt-2">
+                                        <input type="hidden" name="difficulty" value="hard" />
+                                        <input type="hidden" name="challenge" value="@Model.CurrentChallenges.HardChallenge" />
+                                        <button type="submit" class="btn btn-outline-primary btn-sm w-100">
+                                            👍 Útil
+                                        </button>
+                                    </form>
+                                    <form method="post" asp-page-handler="MarkNotUseful" class="mt-2">
+                                        <input type="hidden" name="difficulty" value="hard" />
+                                        <input type="hidden" name="challenge" value="@Model.CurrentChallenges.HardChallenge" />
+                                        <button type="submit" class="btn btn-outline-secondary btn-sm w-100">
+                                            👎 Não útil
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (Model.Progress.CompletedList.Any())
+        {
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">📜 Desafios Completados</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        @foreach (var completedChallenge in Model.Progress.CompletedList)
+                        {
+                            <li class="list-group-item d-flex align-items-center">
+                                <span class="badge bg-success me-2">✅</span>
+                                @completedChallenge
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        }
+
+        @if (Model.ShowCertificateButton)
+        {
+            <div class="text-center">
+                <a asp-page-handler="DownloadCertificate" class="btn btn-warning btn-lg">
+                    <i class="fas fa-certificate"></i> 📄 Baixar Certificado Gamer
+                </a>
+            </div>
+        }
+    </div>
+</div>

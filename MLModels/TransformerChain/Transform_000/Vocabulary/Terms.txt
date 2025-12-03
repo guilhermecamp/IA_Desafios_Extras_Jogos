@@ -1,0 +1,11 @@
+# Number of terms = 10
+0	Counter-Strike
+1	GTA V
+2	FIFA
+3	Minecraft
+4	League of Legends
+5	Valorant
+6	Free Fire
+7	Call of Duty
+8	Clash of Clans
+9	Jogos de Luta

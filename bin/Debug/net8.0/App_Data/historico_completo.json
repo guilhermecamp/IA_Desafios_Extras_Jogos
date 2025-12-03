@@ -1,0 +1,82 @@
+[
+  {
+    "SituacaoDigitada": "estou jogando rank valorant",
+    "DataRegistro": "2025-11-05T18:46:39.6734251-03:00",
+    "DesafiosGerados": {
+      "EasyChallenge": "Use sua ultimate uma vez",
+      "MediumChallenge": "Seja o melhor do seu time",
+      "HardChallenge": "Ven\u00E7a 15 partidas competitivas seguidas",
+      "DetectedGame": "Valorant"
+    }
+  },
+  {
+    "SituacaoDigitada": "estou jogando minecraft",
+    "DataRegistro": "2025-11-05T18:48:30.3789034-03:00",
+    "DesafiosGerados": {
+      "EasyChallenge": "Construa uma casa com porta e janelas",
+      "MediumChallenge": "Construa uma fazenda com 3 cultivos diferentes",
+      "HardChallenge": "Colete todas as conquistas em um mundo",
+      "DetectedGame": "Minecraft"
+    }
+  },
+  {
+    "SituacaoDigitada": "free fire\r\n",
+    "DataRegistro": "2025-11-05T18:49:04.7921769-03:00",
+    "DesafiosGerados": {
+      "EasyChallenge": "Consiga 3 elimina\u00E7\u00F5es em uma partida",
+      "MediumChallenge": "Sobreviva at\u00E9 o c\u00EDrculo final",
+      "HardChallenge": "Chegue ao rank Gr\u00E3o-Mestre",
+      "DetectedGame": "Free Fire"
+    }
+  },
+  {
+    "SituacaoDigitada": "estou jogando free fire",
+    "DataRegistro": "2025-11-05T18:49:17.4786464-03:00",
+    "DesafiosGerados": {
+      "EasyChallenge": "Dirija um ve\u00EDculo por 2 minutos",
+      "MediumChallenge": "Ven\u00E7a uma partida solo",
+      "HardChallenge": "Chegue ao rank Gr\u00E3o-Mestre",
+      "DetectedGame": "Free Fire"
+    }
+  },
+  {
+    "SituacaoDigitada": "estou jogando free fire",
+    "DataRegistro": "2025-11-05T18:49:34.3011027-03:00",
+    "DesafiosGerados": {
+      "EasyChallenge": "Reviva um companheiro de equipe",
+      "MediumChallenge": "Fa\u00E7a um headshot de 100m\u002B",
+      "HardChallenge": "Chegue ao rank Gr\u00E3o-Mestre",
+      "DetectedGame": "Free Fire"
+    }
+  },
+  {
+    "SituacaoDigitada": "Minecraft",
+    "DataRegistro": "2025-11-05T18:52:09.240142-03:00",
+    "DesafiosGerados": {
+      "EasyChallenge": "Fa\u00E7a uma espada de madeira",
+      "MediumChallenge": "Domestique um lobo ou gato",
+      "HardChallenge": "Derrote o Ender Dragon",
+      "DetectedGame": "Minecraft"
+    }
+  },
+  {
+    "SituacaoDigitada": "minecraft",
+    "DataRegistro": "2025-11-05T18:52:20.0556516-03:00",
+    "DesafiosGerados": {
+      "EasyChallenge": "Encontre e colete 5 tipos de comida",
+      "MediumChallenge": "Crie um mecanismo de redstone",
+      "HardChallenge": "Crie uma fazenda autom\u00E1tica",
+      "DetectedGame": "Minecraft"
+    }
+  },
+  {
+    "SituacaoDigitada": "gta v",
+    "DataRegistro": "2025-11-05T18:56:38.5258605-03:00",
+    "DesafiosGerados": {
+      "EasyChallenge": "Tire uma foto em um ponto tur\u00EDstico",
+      "MediumChallenge": "Ven\u00E7a uma corrida de rua",
+      "HardChallenge": "Chegue ao n\u00EDvel 100 no Online",
+      "DetectedGame": "GTA V"
+    }
+  }
+]
